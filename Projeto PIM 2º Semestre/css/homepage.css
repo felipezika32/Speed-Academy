@@ -296,3 +296,90 @@ body {
 html {
   scroll-behavior: smooth;
 }
+/* DROPDOWN */
+
+.dropdown {
+  position: relative;
+}
+
+/* MENU ESCONDIDO */
+.dropdown-menu {
+  position: absolute;
+
+  top: 40px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 210px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  padding: 8px;
+
+  background: rgba(5, 5, 20, 0.98);
+
+  border: 1px solid rgba(79, 172, 254, 0.25);
+
+  border-radius: 14px;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(79, 172, 254, 0.12);
+
+  list-style: none;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: 0.3s ease;
+
+  z-index: 999;
+}
+
+/* LINKS */
+.dropdown-menu a {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  padding: 6px 14px;
+
+  border-radius: 10px;
+
+  color: #eaeaea;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition: 0.25s ease;
+}
+
+/* HOVER */
+.dropdown-menu a:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(79, 172, 254, 0.15),
+    rgba(0, 198, 255, 0.15)
+  );
+
+  color: #4facfe;
+
+  transform: translateX(4px);
+}
+
+/* MOSTRAR */
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+
+  top: 25px;
+}

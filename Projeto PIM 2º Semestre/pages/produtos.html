@@ -1,34 +1,143 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../pages/produtos.html" />
-    <title>Produtos</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/produtos.css" />
+
+    <title>Produtos | Speed Academy</title>
   </head>
-  <header>
-    <nav class="nav-top">
-      <ul>
-        <li>
-          <a href="../pages/acessibilidade.html"><em>Acessibilidade</em></a>
-        </li>
-        <li>
-          <a href="../pages/suporte.html"><em>Suporte</em></a>
-        </li>
-        <li><a href="#"></a><em></em></li>
-      </ul>
-    </nav>
-  </header>
+
   <body>
-    <div class="container">
-      <form>
-        <div class="input-container">
-          <div class="card">
-            <h3>Card 1</h3>
-          </div>
-        </div>
-      </form>
-    </div>
-    <script src="/caminho/global.js"></script>
+    <!-- HEADER -->
+    <header class="header-produtos">
+      <!-- LOGO -->
+      <a href="../pages/homepage.html" class="logo">
+        <img
+          src="../assets/image/speed_logo_academycinza.png"
+          alt="Speed Academy"
+        />
+      </a>
+
+      <!-- MENU -->
+      <nav class="nav-top">
+        <ul>
+          <li>
+            <a href="../pages/homepage.html"> Inicio </a>
+          </li>
+
+          <li>
+            <a href="../pages/support.html"> Suporte </a>
+          </li>
+
+          <li>
+            <a href="../pages/index.html"> Área do Cliente </a>
+          </li>
+
+          <li>
+            <a href="../pages/carrinho.html"> Carrinho 🛒 </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- TITULO -->
+    <section class="titulo-produtos">
+      <h1>Loja Speed Academy</h1>
+
+      <p>Produtos premium para elevar sua performance.</p>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section class="produtos-container">
+      <!-- PRODUTO 1 -->
+      <div class="produto-card">
+        <img src="../assets/image/whey.png" alt="Whey Protein" />
+
+        <h3>Whey Protein</h3>
+
+        <p>Auxilia no ganho de massa muscular e recuperação pós treino.</p>
+
+        <span class="preco"> R$ 149,90 </span>
+
+        <button class="btn-comprar">Comprar</button>
+      </div>
+
+      <!-- PRODUTO 2 -->
+      <div class="produto-card">
+        <img src="../assets/image/creatina.png" alt="Creatina" />
+
+        <h3>Creatina</h3>
+
+        <p>Mais força, desempenho e explosão durante os exercícios.</p>
+
+        <span class="preco"> R$ 89,90 </span>
+
+        <button class="btn-comprar">Comprar</button>
+      </div>
+
+      <!-- PRODUTO 3 -->
+      <div class="produto-card">
+        <img src="../assets/image/pretreino.png" alt="Pré Treino" />
+
+        <h3>Pré-Treino</h3>
+
+        <p>Energia intensa e foco máximo para seus treinos.</p>
+
+        <span class="preco"> R$ 99,90 </span>
+
+        <button class="btn-comprar">Comprar</button>
+      </div>
+
+      <!-- PRODUTO 4 -->
+      <div class="produto-card">
+        <img src="../assets/image/shaker.png" alt="Shaker" />
+
+        <h3>Shaker Premium</h3>
+
+        <p>Misture seus suplementos com praticidade e estilo.</p>
+
+        <span class="preco"> R$ 39,90 </span>
+
+        <button class="btn-comprar">Comprar</button>
+      </div>
+
+      <!-- PRODUTO 5 -->
+      <div class="produto-card">
+        <img src="../assets/image/camiseta.png" alt="Camiseta" />
+
+        <h3>Camiseta Speed</h3>
+
+        <p>Conforto e estilo para treinar com máxima performance.</p>
+
+        <span class="preco"> R$ 59,90 </span>
+
+        <button class="btn-comprar">Comprar</button>
+      </div>
+
+      <!-- PRODUTO 6 -->
+      <div class="produto-card">
+        <img src="../assets/image/luva.png" alt="Luva de Treino" />
+
+        <h3>Luva de Treino</h3>
+
+        <p>Mais firmeza e proteção durante os exercícios.</p>
+
+        <span class="preco"> R$ 49,90 </span>
+
+        <button class="btn-comprar">Comprar</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-produtos">
+      <p>© 2026 Speed Academy — Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/produtos.js"></script>
   </body>
 </html>

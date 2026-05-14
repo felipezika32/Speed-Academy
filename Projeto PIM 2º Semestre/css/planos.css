@@ -25,14 +25,14 @@
   text-decoration: none;
   font-size: 14px;
   cursor: pointer;
-  font-family: 'Oswald', sans-serif;
+  font-family: "Oswald", sans-serif;
   font-weight: 400px;
   display: inline-block;
   color: white;
 }
 
 .nav-top a::after {
-  content: '';
+  content: "";
   width: 0;
   left: 0;
   position: fixed;

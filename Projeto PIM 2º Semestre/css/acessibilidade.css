@@ -22,7 +22,7 @@
 
 .nav-top a {
   text-decoration: none;
-  font-family: 'Oswald', sans-serif;
+  font-family: "Oswald", sans-serif;
   font-size: 14px;
   font-weight: 400; /* corrigido */
   cursor: pointer;
@@ -33,7 +33,7 @@
 }
 
 .nav-top a::after {
-  content: '';
+  content: "";
   width: 0;
   bottom: -5px;
   left: 0;

@@ -1,0 +1,168 @@
+// =====================================
+// ELEMENTOS
+// =====================================
+
+const produtosCarrinho = document.getElementById("produtosCarrinho");
+
+const quantidadeProdutos = document.getElementById("quantidadeProdutos");
+
+const valorTotal = document.getElementById("valorTotal");
+
+const btnLimpar = document.getElementById("btnLimpar");
+
+const btnFinalizar = document.getElementById("btnFinalizar");
+
+const formaPagamento = document.getElementById("formaPagamento");
+
+// =====================================
+// CARRINHO
+// =====================================
+
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+// =====================================
+// MOSTRAR PRODUTOS
+// =====================================
+
+function renderizarCarrinho() {
+  produtosCarrinho.innerHTML = "";
+
+  let total = 0;
+
+  // SEM PRODUTOS
+  if (carrinho.length === 0) {
+    produtosCarrinho.innerHTML = `
+
+      <h2>
+        Seu carrinho está vazio.
+      </h2>
+
+    `;
+
+    quantidadeProdutos.innerText = "0";
+
+    valorTotal.innerText = "R$ 0,00";
+
+    return;
+  }
+
+  // LOOP
+  carrinho.forEach((produto, index) => {
+    // PREÇO NUMERO
+    const precoNumero = parseFloat(
+      produto.preco.replace("R$", "").replace(",", "."),
+    );
+
+    total += precoNumero;
+
+    // CARD
+    const card = document.createElement("div");
+
+    card.classList.add("card-carrinho");
+
+    card.innerHTML = `
+
+      <img src="${produto.imagem}">
+
+      <div class="info-produto">
+
+        <h3>${produto.nome}</h3>
+
+        <p>
+          Produto premium Speed Academy.
+        </p>
+
+        <span class="preco-produto">
+          ${produto.preco}
+        </span>
+
+      </div>
+
+      <button
+        class="btn-remover"
+        data-index="${index}"
+      >
+
+        Remover
+
+      </button>
+
+    `;
+
+    produtosCarrinho.appendChild(card);
+  });
+
+  // QUANTIDADE
+  quantidadeProdutos.innerText = carrinho.length;
+
+  // TOTAL
+  valorTotal.innerText = `R$ ${total.toFixed(2)}`;
+
+  // REMOVER
+  removerProdutos();
+}
+
+// =====================================
+// REMOVER
+// =====================================
+
+function removerProdutos() {
+  const botoesRemover = document.querySelectorAll(".btn-remover");
+
+  botoesRemover.forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const index = botao.dataset.index;
+
+      carrinho.splice(index, 1);
+
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+      renderizarCarrinho();
+    });
+  });
+}
+
+// =====================================
+// LIMPAR
+// =====================================
+
+btnLimpar.addEventListener("click", () => {
+  carrinho = [];
+
+  localStorage.removeItem("carrinho");
+
+  renderizarCarrinho();
+});
+
+// =====================================
+// FINALIZAR
+// =====================================
+
+btnFinalizar.addEventListener("click", () => {
+  if (carrinho.length === 0) {
+    alert("Seu carrinho está vazio!");
+
+    return;
+  }
+
+  if (formaPagamento.value === "") {
+    alert("Selecione uma forma de pagamento!");
+
+    return;
+  }
+
+  alert(`Compra finalizada via ${formaPagamento.value}!`);
+
+  // LIMPA
+  carrinho = [];
+
+  localStorage.removeItem("carrinho");
+
+  renderizarCarrinho();
+});
+
+// =====================================
+// INICIAR
+// =====================================
+
+renderizarCarrinho();

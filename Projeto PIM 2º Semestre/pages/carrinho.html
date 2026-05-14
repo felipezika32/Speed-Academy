@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/carrinho.css" />
+
+    <title>Carrinho | Speed Academy</title>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header-carrinho">
+      <!-- LOGO -->
+      <a href="../pages/homepage.html" class="logo">
+        <img
+          src="../assets/image/speed_logo_academycinza.png"
+          alt="Speed Academy"
+        />
+      </a>
+
+      <!-- MENU -->
+      <nav class="nav-top">
+        <ul>
+          <li>
+            <a href="../pages/homepage.html"> Inicio </a>
+          </li>
+
+          <li>
+            <a href="../pages/produtos.html"> Produtos </a>
+          </li>
+
+          <li>
+            <a href="../pages/support.html"> Suporte </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- TITULO -->
+    <section class="titulo-carrinho">
+      <h1>Seu Carrinho</h1>
+
+      <p>Confira os produtos adicionados.</p>
+    </section>
+
+    <!-- CONTAINER -->
+    <main class="container-carrinho">
+      <!-- PRODUTOS -->
+      <section class="produtos-carrinho" id="produtosCarrinho">
+        <!-- PRODUTOS VIA JAVASCRIPT -->
+      </section>
+
+      <!-- RESUMO -->
+      <aside class="resumo-carrinho">
+        <h2>Resumo</h2>
+
+        <div class="linha-resumo">
+          <span>Produtos:</span>
+
+          <span id="quantidadeProdutos"> 0 </span>
+        </div>
+
+        <div class="linha-resumo total">
+          <span>Total:</span>
+
+          <span id="valorTotal"> R$ 0,00 </span>
+        </div>
+        <!-- PAGAMENTO -->
+        <div class="pagamento">
+          <h3>Forma de pagamento</h3>
+
+          <select id="formaPagamento">
+            <option value="">Selecione</option>
+
+            <option value="pix">PIX</option>
+
+            <option value="credito">Cartão de Crédito</option>
+
+            <option value="debito">Cartão de Débito</option>
+
+            <option value="boleto">Boleto</option>
+          </select>
+        </div>
+
+        <button id="btnFinalizar">Finalizar Compra</button>
+
+        <button id="btnLimpar">Limpar Carrinho</button>
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-carrinho">
+      <p>© 2026 Speed Academy — Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="../js/carrinho.js"></script>
+  </body>
+</html>
