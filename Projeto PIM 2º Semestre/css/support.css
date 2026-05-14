@@ -7,14 +7,12 @@
 
 /* BODY */
 body {
-  background: linear-gradient(1100deg, black, rgb(4, 0, 73), black);
+  background: linear-gradient(110deg, black, rgb(4, 0, 73), black);
+
   min-height: 100vh;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
   font-family: Arial, Helvetica, sans-serif;
+
   color: white;
 }
 
@@ -33,12 +31,12 @@ body {
   transform: scale(1.1);
 }
 
-/* NAVBAR */
 nav {
-  position: fixed;
+  position: absolute;
+
   right: 50px;
-  top: 20px;
-  width: 100%;
+
+  top: 30px;
 }
 
 nav ul {
@@ -82,7 +80,8 @@ nav a:hover::after {
 /* CONTAINER PRINCIPAL */
 .container {
   width: 1000px;
-  margin-top: 50px;
+
+  margin: 140px auto 40px auto;
 
   background: rgba(0, 0, 0, 0.7);
 
@@ -91,6 +90,7 @@ nav a:hover::after {
   padding: 40px;
 
   display: flex;
+
   gap: 40px;
 }
 
@@ -231,8 +231,9 @@ select option {
   color: white;
 }
 /* FOOTER */
-.footer-carrinho {
-  margin-top: auto;
+.footer {
+  margin-top: 40px;
+  width: 100%;
 
   text-align: center;
 

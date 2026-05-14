@@ -14,6 +14,30 @@ const btnFinalizar = document.getElementById("btnFinalizar");
 
 const formaPagamento = document.getElementById("formaPagamento");
 
+// PARCELAMENTO
+const parcelamentoContainer = document.getElementById("parcelamentoContainer");
+
+const parcelas = document.getElementById("parcelas");
+
+// CARTÃO VALIDADO
+const cartaoValidado = document.getElementById("cartaoValidado");
+
+// =====================================
+// MODAL CARTÃO
+// =====================================
+
+const modalCartao = document.getElementById("modalCartao");
+
+const btnValidarCartao = document.getElementById("btnValidarCartao");
+
+const btnFecharModal = document.getElementById("btnFecharModal");
+
+const numeroCartao = document.getElementById("numeroCartao");
+
+const validadeCartao = document.getElementById("validadeCartao");
+
+const cvvCartao = document.getElementById("cvvCartao");
+
 // =====================================
 // CARRINHO
 // =====================================
@@ -66,7 +90,9 @@ function renderizarCarrinho() {
 
       <div class="info-produto">
 
-        <h3>${produto.nome}</h3>
+        <h3>
+          ${produto.nome}
+        </h3>
 
         <p>
           Produto premium Speed Academy.
@@ -123,43 +149,166 @@ function removerProdutos() {
 }
 
 // =====================================
+// MOSTRAR PARCELAMENTO
+// =====================================
+
+formaPagamento.addEventListener(
+  "change",
+
+  function () {
+    // CRÉDITO
+    if (this.value === "credito") {
+      parcelamentoContainer.style.display = "flex";
+
+      // SÓ ABRE SE NÃO TIVER CARTÃO VALIDADO
+      // VERIFICA SE NÃO EXISTE CARTÃO SALVO
+      const cartaoSalvo = localStorage.getItem("cartaoValidado");
+
+      // SE NÃO TIVER CARTÃO
+      if (!cartaoSalvo) {
+        modalCartao.style.display = "flex";
+      }
+    } else {
+      parcelamentoContainer.style.display = "none";
+    }
+  },
+);
+
+// =====================================
 // LIMPAR
 // =====================================
 
-btnLimpar.addEventListener("click", () => {
-  carrinho = [];
+btnLimpar.addEventListener(
+  "click",
 
-  localStorage.removeItem("carrinho");
+  () => {
+    carrinho = [];
 
-  renderizarCarrinho();
-});
+    localStorage.removeItem("carrinho");
+
+    renderizarCarrinho();
+  },
+);
+
+// =====================================
+// FECHAR MODAL
+// =====================================
+
+btnFecharModal.addEventListener(
+  "click",
+
+  () => {
+    modalCartao.style.display = "none";
+  },
+);
+
+// =====================================
+// VALIDAR CARTÃO
+// =====================================
+
+btnValidarCartao.addEventListener(
+  "click",
+
+  () => {
+    // CARTÃO TESTE
+    const cartaoValido = "4444333322221111";
+
+    const validadeValida = "12/30";
+
+    const cvvValido = "123";
+
+    // REMOVE ESPAÇOS
+    const numeroDigitado = numeroCartao.value.replace(/\s/g, "");
+
+    // VERIFICA
+    if (
+      numeroDigitado === cartaoValido &&
+      validadeCartao.value === validadeValida &&
+      cvvCartao.value === cvvValido
+    ) {
+      // ÚLTIMOS 4 DÍGITOS
+      const ultimosDigitos = numeroDigitado.slice(-4);
+
+      // MOSTRA CARTÃO VALIDADO
+      const cartaoValidado = document.getElementById("cartaoValidado");
+
+      cartaoValidado.innerHTML = `Cartão final **** ${ultimosDigitos} validado`;
+
+      alert("Cartão aprovado com sucesso!");
+
+      // SALVA CARTÃO VALIDADO
+      localStorage.setItem("cartaoValidado", ultimosDigitos);
+
+      // FECHA MODAL
+      modalCartao.style.display = "none";
+    } else {
+      alert("Dados do cartão inválidos!");
+
+      // LIMPA CAMPOS
+      document.getElementById("nomeTitular").value = "";
+
+      numeroCartao.value = "";
+
+      validadeCartao.value = "";
+
+      cvvCartao.value = "";
+    }
+  },
+);
 
 // =====================================
 // FINALIZAR
 // =====================================
 
-btnFinalizar.addEventListener("click", () => {
-  if (carrinho.length === 0) {
-    alert("Seu carrinho está vazio!");
+btnFinalizar.addEventListener(
+  "click",
 
-    return;
-  }
+  () => {
+    // CARRINHO VAZIO
+    if (carrinho.length === 0) {
+      alert("Seu carrinho está vazio!");
 
-  if (formaPagamento.value === "") {
-    alert("Selecione uma forma de pagamento!");
+      return;
+    }
 
-    return;
-  }
+    // SEM PAGAMENTO
+    if (formaPagamento.value === "") {
+      alert("Selecione uma forma de pagamento!");
 
-  alert(`Compra finalizada via ${formaPagamento.value}!`);
+      return;
+    }
+    // PAGAMENTO CRÉDITO
+    if (formaPagamento.value === "credito") {
+      alert(`Compra finalizada no crédito em ${parcelas.value}x!`);
+    } else {
+      alert(`Compra finalizada via ${formaPagamento.value}!`);
+    }
 
-  // LIMPA
-  carrinho = [];
+    // LIMPA
+    carrinho = [];
 
-  localStorage.removeItem("carrinho");
+    localStorage.removeItem("carrinho");
 
-  renderizarCarrinho();
-});
+    renderizarCarrinho();
+
+    // REDIRECIONA
+    window.location.href = "../pages/produtos.html";
+
+    // LIMPA
+    carrinho = [];
+
+    localStorage.removeItem("carrinho");
+
+    renderizarCarrinho();
+  },
+);
+
+// RECUPERA CARTÃO VALIDADO
+const cartaoSalvo = localStorage.getItem("cartaoValidado");
+
+if (cartaoSalvo) {
+  cartaoValidado.innerHTML = `Cartão final **** ${cartaoSalvo} validado`;
+}
 
 // =====================================
 // INICIAR

@@ -414,3 +414,199 @@ body {
 
   color: white;
 }
+/* PARCELAMENTO */
+.parcelamento-container {
+  display: none;
+
+  margin-top: 15px;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.parcelamento-container label {
+  font-size: 14px;
+
+  color: #ccc;
+}
+
+.parcelamento-container select {
+  padding: 10px;
+
+  border-radius: 8px;
+
+  border: none;
+
+  outline: none;
+}
+.modal-cartao {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100vw;
+
+  height: 100vh;
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  backdrop-filter: blur(12px);
+
+  z-index: 999999;
+}
+
+.conteudo-modal-cartao {
+  width: 420px;
+
+  max-width: 90%;
+
+  position: relative;
+
+  background: rgba(5, 0, 20, 0.96);
+
+  border-radius: 20px;
+
+  border: 1px solid rgba(79, 172, 254, 0.35);
+
+  padding: 35px;
+
+  box-shadow: 0 0 40px rgba(79, 172, 254, 0.25);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+
+  animation: aparecerModal 0.3s ease;
+}
+
+/* ANIMAÇÃO */
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+/* TÍTULO */
+.conteudo-modal-cartao h2 {
+  text-align: center;
+
+  font-size: 26px;
+}
+
+/* CAMPOS */
+.campo-cartao {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.campo-cartao input {
+  padding: 14px;
+
+  border-radius: 10px;
+
+  border: 1px solid rgba(79, 172, 254, 0.4);
+
+  background: rgba(255, 255, 255, 0.03);
+
+  color: white;
+
+  font-size: 15px;
+}
+
+/* LINHA */
+.linha-cartao {
+  display: flex;
+
+  gap: 15px;
+}
+
+/* BOTÕES */
+#btnValidarCartao,
+#btnFecharModal {
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+#btnValidarCartao {
+  background: linear-gradient(90deg, #4facfe, #00c6ff);
+
+  color: black;
+}
+
+#btnFecharModal {
+  background: #151515;
+
+  color: white;
+}
+
+#btnValidarCartao:hover,
+#btnFecharModal:hover {
+  transform: scale(1.03);
+}
+
+/* TEXTO TESTE */
+.cartao-teste {
+  font-size: 13px;
+
+  color: #999;
+
+  text-align: center;
+
+  line-height: 22px;
+}
+
+/* CARTÃO VALIDADO */
+.cartao-validado {
+  margin-top: 15px;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  background: rgba(79, 172, 254, 0.1);
+
+  border: 1px solid rgba(79, 172, 254, 0.3);
+
+  color: #4facfe;
+
+  text-align: center;
+
+  font-weight: bold;
+}
+/* CVV E VALIDADE */
+.linha-cartao .campo-cartao {
+  flex: 1;
+}
+
+#cvvCartao {
+  width: 100%;
+}
