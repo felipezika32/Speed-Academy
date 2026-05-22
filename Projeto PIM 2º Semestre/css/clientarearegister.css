@@ -74,7 +74,7 @@ body {
   align-items: center;
   flex-direction: column;
   color: white;
-  overflow: hidden;
+  overflow: scroll;
 }
 
 h1 {
@@ -146,8 +146,9 @@ h3 {
   );
 }
 /* FOOTER */
-.footer-register {
+.footer {
   margin-top: auto;
+  width: 100%;
 
   text-align: center;
 

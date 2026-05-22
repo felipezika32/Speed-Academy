@@ -21,6 +21,9 @@
               alt="Speed Academy"
             />
           </a>
+          <div class="usuario-logado">
+            <span id="nome-usuario"></span>
+          </div>
         </div>
 
         <nav class="menu-top">
@@ -163,12 +166,15 @@
     <section class="cta">
       <h2>Pronto para começar?</h2>
 
-      <a href="../pages/register.html" class="btn-cta"> Quero me matricular </a>
+      <button class="btn-cta" onclick="verificarLogin()">
+        Quero me matricular
+      </button>
     </section>
 
     <!-- FOOTER -->
     <footer class="footer">
       <p>© 2026 Speed Academy. Todos os direitos reservados.</p>
     </footer>
+    <script src="../js/auth.js"></script>
   </body>
 </html>

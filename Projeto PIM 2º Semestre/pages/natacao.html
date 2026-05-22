@@ -2,29 +2,158 @@
 <html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../css/natacao.css">
-    <title>Natação</title>
+
+    <title>Natação | Speed Academy</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/natacao.css" />
   </head>
-  <header>
-    <nav class="top">
-        <a href="../pages/homepage.html">
-            <img src="../assets/image/speed_logo_academycinza.png" alt="Speed Academy" class="logo">
-        </a>
-      <ul>
-        <li>
-          <a href=""><em>Acessibilidade</em></a>
-        </li>
-        <li>
-          <a href=""><em>Suporte</em></a>
-        </li>
-        <li>
-          <a href=""><em>Inicio</em></a>
-        </li>
-      </ul>
-      <h1>Natação</h1>
-  </header>
+
   <body>
-    <script src="/caminho/global.js"></script>
+    <!-- HEADER -->
+    <header>
+      <div class="navbar-principal">
+        <!-- LOGO -->
+        <div class="logo">
+          <a href="../pages/homepage.html">
+            <img
+              src="../assets/image/speed_logo_academycinza.png"
+              alt="Speed Academy"
+            />
+          </a>
+        </div>
+
+        <!-- MENU -->
+        <nav class="menu-top">
+          <ul>
+            <li>
+              <a href="../pages/homepage.html"> Inicio </a>
+            </li>
+
+            <li>
+              <a href="../pages/produtos.html"> Produtos </a>
+            </li>
+
+            <li>
+              <a href="../pages/support.html"> Suporte </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-natacao">
+      <div class="overlay"></div>
+
+      <div class="hero-conteudo">
+        <h1>Natação Speed Academy</h1>
+
+        <p>
+          Evolua seu condicionamento físico, resistência e qualidade de vida com
+          aulas profissionais de natação.
+        </p>
+
+        <a href="#planos" class="btn-hero"> Conhecer planos </a>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre-natacao">
+      <div class="container">
+        <h2>Como funciona a natação?</h2>
+
+        <p>
+          A área de natação da Speed Academy foi criada para atender alunos
+          iniciantes, intermediários e avançados.
+        </p>
+
+        <p>
+          Contamos com piscina aquecida, professores especializados e
+          acompanhamento profissional para garantir sua evolução.
+        </p>
+
+        <!-- CARDS -->
+        <div class="cards-beneficios">
+          <div class="card-beneficio">
+            <h3>🏊 Piscina Aquecida</h3>
+
+            <p>Treine com conforto e segurança em qualquer época do ano.</p>
+          </div>
+
+          <div class="card-beneficio">
+            <h3>👨‍🏫 Professores Especializados</h3>
+
+            <p>Acompanhamento completo durante as aulas.</p>
+          </div>
+
+          <div class="card-beneficio">
+            <h3>⏰ Horários Flexíveis</h3>
+
+            <p>Diversos horários disponíveis para sua rotina.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACESSO -->
+    <section class="acesso-natacao" id="planos">
+      <div class="container-acesso">
+        <h2>Como ter acesso às aulas?</h2>
+
+        <p>
+          Para participar das aulas de natação da Speed Academy é necessário
+          possuir o
+          <strong> Plano Trimestral Fidelidade </strong>.
+        </p>
+
+        <p>
+          Esse plano garante acesso completo à piscina, aulas monitoradas e
+          acompanhamento profissional.
+        </p>
+
+        <p>
+          Cada aluno poderá realizar
+          <strong> apenas 1 aula de natação por dia </strong>, podendo escolher
+          livremente o horário disponível que desejar.
+        </p>
+
+        <p>
+          Após as 00:00 o acesso diário é renovado automaticamente, permitindo o
+          agendamento de uma nova aula no dia seguinte.
+        </p>
+
+        <!-- PLANO -->
+        <div class="plano-destaque">
+          <h3>Plano Trimestral Fidelidade</h3>
+
+          <span class="preco"> R$ 269,90 </span>
+
+          <ul>
+            <li>✔ Acesso à natação</li>
+
+            <li>✔ Piscina aquecida</li>
+
+            <li>✔ Professores especializados</li>
+
+            <li>✔ Horários flexíveis</li>
+
+            <li>✔ Acompanhamento completo</li>
+          </ul>
+
+          <button class="btn-plano" onclick="assinarPlano()">
+            Assinar plano
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2026 Speed Academy — Todos os direitos reservados.</p>
+    </footer>
+    <script src="../js/natacao.js"></script>
   </body>
 </html>

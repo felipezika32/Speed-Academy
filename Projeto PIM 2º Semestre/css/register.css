@@ -177,8 +177,9 @@ small {
   display: block;
 }
 /* FOOTER */
-.footer-register {
+.footer {
   margin-top: auto;
+  width: 100%;
 
   text-align: center;
 

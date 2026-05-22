@@ -257,7 +257,7 @@ body {
   padding: 80px 20px;
   text-align: center;
 
-  background: linear-gradient(90deg, #4facfa, #0066ff);
+  background: linear-gradient(110deg, #000000, #0a0030, #000000);
 }
 
 .btn-cta {
@@ -284,10 +284,13 @@ body {
 
 /* FOOTER */
 .footer {
-  padding: 20px;
+  margin-top: auto;
+
   text-align: center;
 
-  background: black;
+  padding: 25px;
+
+  background: rgba(0, 0, 0, 0.5);
 
   color: #777;
 }
@@ -382,4 +385,18 @@ html {
   visibility: visible;
 
   top: 25px;
+}
+/* USUARIO LOGADO */
+.usuario-logado {
+  color: white;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 120px;
+
+  justify-content: flex-end;
 }

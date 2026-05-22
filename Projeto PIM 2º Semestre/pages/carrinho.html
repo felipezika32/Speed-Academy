@@ -58,17 +58,20 @@
       <aside class="resumo-carrinho">
         <h2>Resumo</h2>
 
+        <!-- QUANTIDADE -->
         <div class="linha-resumo">
-          <span>Produtos:</span>
+          <span> Produtos: </span>
 
           <span id="quantidadeProdutos"> 0 </span>
         </div>
 
+        <!-- TOTAL -->
         <div class="linha-resumo total">
-          <span>Total:</span>
+          <span> Total: </span>
 
           <span id="valorTotal"> R$ 0,00 </span>
         </div>
+
         <!-- PAGAMENTO -->
         <div class="pagamento">
           <h3>Forma de pagamento</h3>
@@ -84,8 +87,45 @@
 
             <option value="boleto">Boleto</option>
           </select>
+
+          <!-- PARCELAMENTO -->
+          <div id="parcelamentoContainer" class="parcelamento-container">
+            <label for="parcelas"> Quantidade de parcelas </label>
+
+            <select id="parcelas">
+              <option value="1">1x sem juros</option>
+
+              <option value="2">2x sem juros</option>
+
+              <option value="3">3x sem juros</option>
+
+              <option value="4">4x sem juros</option>
+
+              <option value="5">5x sem juros</option>
+
+              <option value="6">6x sem juros</option>
+
+              <option value="7">7x sem juros</option>
+
+              <option value="8">8x sem juros</option>
+
+              <option value="9">9x sem juros</option>
+
+              <option value="10">10x sem juros</option>
+
+              <option value="11">11x sem juros</option>
+
+              <option value="12">12x sem juros</option>
+            </select>
+          </div>
+
+          <!-- CARTÃO VALIDADO -->
+          <div id="cartaoValidado" class="cartao-validado">
+            Nenhum cartão validado
+          </div>
         </div>
 
+        <!-- BOTÃO -->
         <button id="btnFinalizar">Finalizar Compra</button>
 
         <button id="btnLimpar">Limpar Carrinho</button>
@@ -96,6 +136,68 @@
     <footer class="footer-carrinho">
       <p>© 2026 Speed Academy — Todos os direitos reservados.</p>
     </footer>
+
+    <!-- MODAL CARTÃO -->
+    <div id="modalCartao" class="modal-cartao">
+      <div class="conteudo-modal-cartao">
+        <h2>Pagamento com Cartão</h2>
+
+        <!-- NOME -->
+        <div class="campo-cartao">
+          <label> Nome do titular </label>
+
+          <input
+            type="text"
+            id="nomeTitular"
+            placeholder="Nome impresso no cartão"
+          />
+        </div>
+
+        <!-- NUMERO -->
+        <div class="campo-cartao">
+          <label> Número do cartão </label>
+
+          <input
+            type="text"
+            id="numeroCartao"
+            placeholder="0000 0000 0000 0000"
+          />
+        </div>
+
+        <!-- LINHA -->
+        <div class="linha-cartao">
+          <!-- VALIDADE -->
+          <div class="campo-cartao">
+            <label> Validade </label>
+
+            <input type="text" id="validadeCartao" placeholder="12/30" />
+          </div>
+
+          <!-- CVV -->
+          <div class="campo-cartao">
+            <label> CVV </label>
+
+            <input type="text" id="cvvCartao" placeholder="123" />
+          </div>
+        </div>
+
+        <!-- BOTÕES -->
+        <button id="btnValidarCartao">Validar Cartão</button>
+
+        <button id="btnFecharModal">Fechar</button>
+
+        <!-- TESTE -->
+        <p class="cartao-teste">
+          Cartão teste aprovado:<br />
+
+          4444 3333 2222 1111<br />
+
+          CVV: 123<br />
+
+          Validade: 12/30
+        </p>
+      </div>
+    </div>
 
     <!-- JS -->
     <script src="../js/carrinho.js"></script>
